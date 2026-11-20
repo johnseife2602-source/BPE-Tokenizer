@@ -311,7 +311,7 @@ In my roadmap toward **AI Systems & Core Python Engineering from First Principle
 I realized a critical architectural missing link before building **Project 7 (The Generative Transformer / NanoGPT)**:
 > *A Transformer neural network does not take strings. It takes a discrete sequence of integer token IDs.*
 
-Most engineers treat tokenizers as a black-box `tokenizer.from_pretrained("gpt-4")` call. By opening the black box and building BPE from raw UTF-8 bytes, I discovered the severe computational penalty imposed on non-Latin languages. Building this engine was not just about mastering byte manipulation and greedy optimization algorithms—it was about applying core systems engineering to **solve an active linguistic inequity for my country's native script**.
+Some engineers treat tokenizers as a black-box `tokenizer.from_pretrained("gpt-4")` call. By opening the black box and building BPE from raw UTF-8 bytes, I discovered the severe computational penalty imposed on non-Latin languages. Building this engine was not just about mastering byte manipulation and greedy optimization algorithms—it was about applying core systems engineering to **solve an active linguistic inequity for my country's native script**.
 
 ---
 
