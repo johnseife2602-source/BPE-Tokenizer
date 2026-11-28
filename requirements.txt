@@ -1,11 +1,12 @@
 # ==============================================================================
 # Ge'ez BPE Tokenizer Engine Dependencies
 # ==============================================================================
-# Core engine has ZERO external dependencies (pure Python standard library).
+# Core engine (tokenizer.py, patterns.py, main.py) uses ZERO external dependencies
+# (pure Python standard library only).
 #
 # Optional dependencies:
-# - tiktoken: for running live head-to-head comparison against GPT-4 in benchmark.py
-# - zstandard: for streaming decompressing .zst/.zstd dataset archives
+# - tiktoken: live head-to-head comparison against GPT-4 in benchmark.py
+# - datasets, huggingface_hub: corpus downloading/streaming in download_data.py
 tiktoken>=0.7.0
-zstandard>=0.23.0
-
+datasets>=2.18.0
+huggingface_hub>=0.20.0

@@ -1,5 +1,6 @@
 # Environments
 venv/
+.venv/
 .env
 
 # Bytecode & Caches
@@ -9,10 +10,14 @@ __pycache__/
 
 
 tigrinya-corpus/
+amharic-corpus/
 *.zst
 *.zstd
 *.tar
 *.gz
+
+# Local Scripts & Session Notes
+project_states.md
 
 # IDE & Editor
 .vscode/
