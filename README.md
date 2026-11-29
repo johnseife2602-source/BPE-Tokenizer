@@ -25,9 +25,9 @@ Every Ge'ez fidäl (`U+1200..U+137F`) encodes to **3 UTF-8 bytes** (`0xe1`, `0x8
 - **Result:** `base_vocab_size = 614`. Merge #1 immediately learns real prefixes (`' እ'`, `' የ'`, `' ኣ'`, `' በ'`), and Merge #13 already learns full words (`' ኣብ'`).
 
 ### Problem B — Why Scaling to 4.9 GiB Crashes Standard Python BPE
-1. **Memory & Scan Wall ($O(M \cdot N)$):** Storing 5 GB of token lists in Python (`36 bytes/int`) blows past 14 GiB RAM.
+1. **Memory & Scan Wall (O(M * N)):** Storing 5 GB of token lists in Python (`36 bytes/int`) blows past 14 GiB RAM.
    - **Fix — Streaming Zipf Collapse:** Stream `.jsonl` documents in constant RAM via regex (`SPLIT_PATTERN`), count unique word chunks in `raw_counts`, drop rare noise (`min_freq=3`), convert once to integer word lists, and `del raw_counts`.
-2. **Merge Loop Wall ($O(M \cdot |D|)$):** Recomputing `get_stats` and scanning all $|D|$ unique words on every merge costs tens of billions of ops for `15,767` merges.
+2. **Merge Loop Wall (O(M * |D|)):** Recomputing `get_stats` and scanning all $|D|$ unique words on every merge costs tens of billions of ops for `15,767` merges.
    - **Fix — Inverted Pair Index + Lazy Max-Heap:** Maintain `pair_words[pair] -> set[w_id]` and a `heapq` max-heap (`(-count, pair)`). Each merge touches **only the few words containing the winning pair** and validates popped heap roots against live `pair_counts` in $O(1)$.
 
 ```mermaid
